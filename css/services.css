@@ -1,0 +1,161 @@
+/* ============================================================
+   PARVATI LAWNS — SERVICES PAGE STYLES
+   File: css/services.css
+
+   PURPOSE:
+   Styles that belong ONLY to services.html.
+   base.css is loaded first (shared navbar, footer, buttons,
+   page-header, scroll-reveal). This file adds only what
+   is unique to the Services page.
+
+   LOAD ORDER in services.html:
+     <link rel="stylesheet" href="css/base.css">
+     <link rel="stylesheet" href="css/services.css">
+
+   TABLE OF CONTENTS:
+   1.  Page Header Background Image
+   2.  Services Section Layout
+   3.  Section Heading Helpers
+   4.  Service Card Grid & Cards
+   5.  Responsive — Tablet  (max-width: 768px)
+   ============================================================ */
+
+
+/* ============================================================
+   1. PAGE HEADER BACKGROUND IMAGE
+   — Sets the background photo for the services banner.
+   — The .page-header layout itself (height, overlay, text
+     positioning) is defined in base.css.
+   — Replace the url() value to change the banner image.
+   ============================================================ */
+.page-header {
+    background-image: url('../images/lawn2.png');
+    /* In production replace with: url('../images/services-banner.jpg') */
+}
+
+
+/* ============================================================
+   2. SERVICES SECTION LAYOUT
+   — Full-width section with cream background.
+   — Centred text for the heading group above the card grid.
+   ============================================================ */
+.services-section {
+    padding:    100px 40px;
+    background: var(--bg-cream);
+    text-align: center;
+}
+
+
+/* ============================================================
+   3. SECTION HEADING HELPERS
+   — Reusable heading pattern: eyebrow label → h2 → subtitle.
+   — The same pattern is used on most inner pages.
+   ============================================================ */
+
+/* Small gold uppercase eyebrow label above the heading */
+.section-label {
+    display:        inline-block;
+    font-size:      0.72rem;
+    font-weight:    600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color:          var(--accent-gold);
+    margin-bottom:  10px;
+}
+
+.section-title {
+    font-size:     clamp(2rem, 4vw, 3.2rem);
+    font-weight:   700;
+    color:         var(--text-dark);
+    margin-bottom: 14px;
+}
+
+.section-subtitle {
+    font-size:   1rem;
+    font-weight: 300;
+    color:       var(--text-muted);
+    max-width:   500px;
+    margin:      0 auto 60px;
+    line-height: 1.75;
+}
+
+
+/* ============================================================
+   4. SERVICE CARD GRID & CARDS
+   — Auto-fit grid: 3 columns on large screens, fewer on small.
+   — Each card lifts on hover with a gold bottom-border
+     that slides in from the left.
+   ============================================================ */
+
+/* Responsive auto-fit grid */
+.services-grid {
+    display:               grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap:       28px;
+    max-width: 1100px;
+    margin:    0 auto;
+}
+
+/* White card */
+.service-card {
+    background:    #fff;
+    border-radius: 16px;
+    padding:       46px 32px;
+    box-shadow:    0 4px 20px rgba(0, 0, 0, 0.06);
+    transition:    transform 0.35s ease, box-shadow 0.35s ease;
+    position:      relative;
+    overflow:      hidden; /* clips the ::before underline */
+}
+
+/* Gold gradient underline — hidden by default, slides in on hover */
+.service-card::before {
+    content:          '';
+    position:         absolute;
+    bottom:           0;
+    left:             0;
+    right:            0;
+    height:           3px;
+    background:       linear-gradient(90deg, var(--accent-gold), var(--accent-orange));
+    transform:        scaleX(0);
+    transform-origin: left;
+    transition:       transform 0.4s ease;
+}
+
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover {
+    transform:  translateY(-8px);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.13);
+}
+
+/* Emoji/icon above the card heading */
+.service-icon {
+    font-size:     2.8rem;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size:     1.5rem;
+    font-weight:   700;
+    color:         var(--text-dark);
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    font-size:   0.95rem;
+    color:       var(--text-muted);
+    line-height: 1.75;
+}
+
+/* Centred CTA button below the grid */
+.view-all-wrap {
+    text-align: center;
+    margin-top: 56px;
+}
+
+
+/* ============================================================
+   5. RESPONSIVE — TABLET  (max-width: 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+    .services-section { padding: 70px 20px; }
+}

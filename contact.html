@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Parvati Lawns</title>
+    <!-- base.css: shared navbar, footer, buttons, reset -->
+    <link rel="stylesheet" href="css/base.css">
+    <!-- contact.css: info card, map wrapper, hours grid, enquiry form -->
+    <link rel="stylesheet" href="css/contact.css">
+    <!-- Font Awesome: info-block icons, map pin -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Page header background image for Contact page -->
+    <style>
+        .page-header { background-image: url('images/lawn6.png'); }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================
+         NAVIGATION BAR
+         ===================================================== -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="logo">Parvati Lawns</a>
+        <div class="menu-toggle" id="menuToggle">&#9776;</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="booking_form.html" class="btn-nav">Book Now</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- =====================================================
+         PAGE HEADER BANNER
+         ===================================================== -->
+    <header class="page-header">
+        <div class="overlay"></div>
+        <div class="header-content reveal">
+            <h1>Contact Us</h1>
+            <p>We'd love to hear from you — visit us, call us, or send a message below.</p>
+        </div>
+    </header>
+
+
+    <!-- =====================================================
+         CONTACT SECTION
+
+         Layout: two-column grid (.contact-grid)
+           LEFT  : .contact-info-card  — address, phone, email, hours
+           RIGHT : .map-wrapper        — sticky Google Maps iframe
+
+         On screens up to 900px the grid collapses to 1 column
+         and the map stops being sticky (contact.css).
+
+         Below the grid: .contact-form-section (enquiry form).
+         form.js handles submit → toast notification.
+         ===================================================== -->
+    <section class="contact-section">
+
+        <!-- Two-column grid: info card + map -->
+        <div class="contact-grid">
+
+            <!-- ============================================
+                 LEFT: CONTACT INFO CARD
+                 ============================================ -->
+            <div class="contact-info-card reveal">
+                <h3>Get In Touch</h3>
+                <!-- Gold decorative rule under heading -->
+                <div class="gold-rule"></div>
+
+                <!-- ADDRESS block -->
+                <div class="info-block">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt" style="color: var(--accent-gold);"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4>Our Location</h4>
+                        <p>PM2W+66P, Old Mumbai - Pune Hwy,<br>
+                           Talegaon Dabhade Rural,<br>
+                           Maharashtra 410506</p>
+                        <!-- Opens Google Maps directions in new tab -->
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=PM2W%2B66P%2C+Old+Mumbai+-+Pune+Hwy%2C+Talegaon+Dabhade+Rural%2C+Maharashtra+410506"
+                           target="_blank" rel="noopener"
+                           style="color:var(--accent-gold);font-size:0.85rem;margin-top:6px;display:inline-block;">
+                            <i class="fas fa-directions"></i>&nbsp; Get Directions
+                        </a>
+                    </div>
+                </div>
+
+                <hr class="info-divider">
+
+                <!-- PHONE block -->
+                <div class="info-block">
+                    <div class="info-icon">
+                        <i class="fas fa-phone-alt" style="color: var(--accent-gold);"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4>Phone</h4>
+                        <!-- tel: link allows tap-to-call on mobile -->
+                        <p><a href="tel:+919371020911">+91 93710 20911</a></p>
+                    </div>
+                </div>
+
+                <hr class="info-divider">
+
+                <!-- EMAIL block -->
+                <div class="info-block">
+                    <div class="info-icon">
+                        <i class="fas fa-envelope" style="color: var(--accent-gold);"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4>Email</h4>
+                        <p><a href="mailto:info@parvatilawns.com">info@parvatilawns.com</a></p>
+                    </div>
+                </div>
+
+                <hr class="info-divider">
+
+                <!-- OPENING HOURS block
+                     .hours-grid = 2-column CSS grid (day | time)
+                     .hours-row  = display:contents — children slot
+                                   directly into the parent grid -->
+                <div class="info-block">
+                    <div class="info-icon">
+                        <i class="fas fa-clock" style="color: var(--accent-gold);"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4>Opening Hours</h4>
+                        <div class="hours-grid">
+
+                            <div class="hours-row">
+                                <span class="hours-day">Monday</span>
+                                <span class="hours-time">9:00 am – 7:30 pm</span>
+                            </div>
+                            <div class="hours-row">
+                                <span class="hours-day">Tuesday</span>
+                                <span class="hours-time">9:00 am – 7:30 pm</span>
+                            </div>
+                            <div class="hours-row">
+                                <span class="hours-day">Wednesday</span>
+                                <span class="hours-time">9:00 am – 7:30 pm</span>
+                            </div>
+                            <div class="hours-row">
+                                <span class="hours-day">Thursday</span>
+                                <span class="hours-time">9:00 am – 7:30 pm</span>
+                            </div>
+                            <!-- Friday with holiday note -->
+                            <div class="hours-row">
+                                <span class="hours-day">Friday</span>
+                                <span class="hours-time">9:00 am – 7:30 pm</span>
+                            </div>
+                            <!-- .hours-note spans both columns via CSS grid-column: 1 / -1 -->
+                            <span class="hours-note">
+                                &#9432; Hours may differ on public holidays (e.g. Rama Navami)
+                            </span>
+                            <div class="hours-row">
+                                <span class="hours-day">Saturday</span>
+                                <span class="hours-time">9:00 am – 7:30 pm</span>
+                            </div>
+                            <div class="hours-row">
+                                <span class="hours-day">Sunday</span>
+                                <span class="hours-time">9:00 am – 7:30 pm</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /.contact-info-card -->
+
+
+            <!-- ============================================
+                 RIGHT: GOOGLE MAPS EMBED
+
+                 position:sticky (contact.css) keeps the map
+                 visible while the user scrolls the tall info
+                 card on the left.
+
+                 The "Get Directions" button opens Google Maps
+                 in a new tab with the destination pre-filled.
+                 ============================================ -->
+            <div class="map-wrapper reveal">
+
+                <!-- Label strip above the iframe -->
+                <div class="map-label">
+                    <i class="fas fa-map-pin" style="color:var(--accent-gold);font-size:1rem;"></i>
+                    <span>Parvati Lawns, Talegaon Dabhade</span>
+                    <!-- Directions button — pushes right via margin-left:auto (contact.css) -->
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=PM2W%2B66P%2C+Old+Mumbai+-+Pune+Hwy%2C+Talegaon+Dabhade+Rural%2C+Maharashtra+410506"
+                       target="_blank" rel="noopener" class="directions-btn">
+                        <i class="fas fa-route"></i>&nbsp; Directions
+                    </a>
+                </div>
+
+                <!--
+                    Google Maps iframe — no API key needed for this basic embed.
+                    The 'q' param searches for the address on Google Maps.
+                    loading="lazy" defers load until scrolled into view.
+                -->
+                <iframe
+                    src="https://maps.google.com/maps?q=PM2W%2B66P%2C+Old+Mumbai+-+Pune+Hwy%2C+Talegaon+Dabhade+Rural%2C+Maharashtra+410506&output=embed&z=15"
+                    width="100%"
+                    height="480"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Parvati Lawns on Google Maps">
+                </iframe>
+
+            </div><!-- /.map-wrapper -->
+
+        </div><!-- /.contact-grid -->
+
+
+        <!-- ================================================
+             ENQUIRY FORM
+             Centred below the 2-col grid.
+             2-column grid reuses .booking-form from booking.css
+             but scoped inside contact.css for this page.
+             form.js: intercepts submit, shows toast, resets.
+             ================================================ -->
+        <div class="contact-form-section reveal">
+            <h2 class="section-title">Send Us a Message</h2>
+            <p class="section-subtitle">Have a question or want to discuss your event?
+            Drop us a note and we'll respond within 24 hours.</p>
+
+            <form class="booking-form" id="contactForm" action="#" novalidate>
+
+                <!-- Name -->
+                <div class="form-group">
+                    <label for="c-name">Full Name</label>
+                    <input type="text" id="c-name" class="form-control"
+                           placeholder="Your name" required>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="c-email">Email Address</label>
+                    <input type="email" id="c-email" class="form-control"
+                           placeholder="you@example.com" required>
+                </div>
+
+                <!-- Phone -->
+                <div class="form-group">
+                    <label for="c-phone">Phone Number</label>
+                    <input type="tel" id="c-phone" class="form-control"
+                           placeholder="+91 98765 43210">
+                </div>
+
+                <!-- Subject -->
+                <div class="form-group">
+                    <label for="c-subject">Subject</label>
+                    <input type="text" id="c-subject" class="form-control"
+                           placeholder="e.g. Wedding Enquiry">
+                </div>
+
+                <!-- Message — full-width -->
+                <div class="form-group full-width">
+                    <label for="c-message">Your Message</label>
+                    <textarea id="c-message" class="form-control"
+                              placeholder="Tell us about your event, requirements, or any questions..."></textarea>
+                </div>
+
+                <!-- Submit -->
+                <div class="form-submit">
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </div>
+
+            </form>
+        </div><!-- /.contact-form-section -->
+
+    </section><!-- /.contact-section -->
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-col reveal">
+                <h4>Parvati Lawns</h4>
+                <p>Your premier destination for weddings, corporate events, and grand
+                celebrations. Making memories that last a lifetime.</p>
+            </div>
+            <div class="footer-col reveal">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="booking_form.html">Book Now</a></li>
+                </ul>
+            </div>
+            <div class="footer-col reveal">
+                <h4>Contact Us</h4>
+                <ul class="footer-links">
+                    <li>&#128205; PM2W+66P, Old Mumbai - Pune Hwy,<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Talegaon Dabhade Rural, MH 410506</li>
+                    <li>&#128222; <a href="tel:+919371020911">+91 93710 20911</a></li>
+                    <li>&#9993; <a href="mailto:info@parvatilawns.com">info@parvatilawns.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Parvati Lawns. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- =====================================================
+         SCRIPTS
+         navbar.js        : scroll effect, hamburger, active link
+         scroll-reveal.js : fade-in on scroll
+         form.js          : intercepts submit, shows toast, resets form
+         ===================================================== -->
+    <script src="js/navbar.js"></script>
+    <script src="js/scroll-reveal.js"></script>
+    <script src="js/form.js"></script>
+
+</body>
+</html>

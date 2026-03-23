@@ -1,0 +1,380 @@
+/* ============================================================
+   PARVATI LAWNS — CONTACT PAGE STYLES
+   File: css/contact.css
+
+   PURPOSE:
+   Styles that belong ONLY to contact.html.
+   base.css is loaded first. This file adds only what is
+   unique to the Contact page.
+
+   LOAD ORDER in contact.html:
+     <link rel="stylesheet" href="css/base.css">
+     <link rel="stylesheet" href="css/contact.css">
+
+   TABLE OF CONTENTS:
+   1.  Page Header Background Image
+   2.  Contact Section Wrapper
+   3.  Two-Column Grid  (info card + map)
+   4.  Contact Info Card  (left column)
+   5.  Info Blocks  (address, phone, email rows)
+   6.  Opening Hours Mini-Grid
+   7.  Map Wrapper  (right column — sticky Google Maps iframe)
+   8.  Enquiry Form Section  (below the grid)
+   9.  Form Controls  (reused from booking page pattern)
+   10. Responsive — Tablet  (max-width: 900px)
+   11. Responsive — Tablet  (max-width: 768px)
+   12. Responsive — Mobile  (max-width: 480px)
+   ============================================================ */
+
+
+/* ============================================================
+   1. PAGE HEADER BACKGROUND IMAGE
+   ============================================================ */
+.page-header {
+    background-image: url('../images/lawn6.png');
+}
+
+
+/* ============================================================
+   2. CONTACT SECTION WRAPPER
+   — Outer padding around the entire contact page content.
+   ============================================================ */
+.contact-section {
+    padding:    80px 40px 100px;
+    background: var(--bg-cream);
+}
+
+
+/* ============================================================
+   3. TWO-COLUMN GRID  (info card | map)
+   — Left  = contact info card (address, phone, hours)
+   — Right = sticky Google Maps iframe wrapper
+   — align-items: start prevents the shorter column stretching
+     to match the taller one.
+   ============================================================ */
+.contact-grid {
+    display:               grid;
+    grid-template-columns: 1fr 1fr; /* equal halves */
+    gap:                   32px;
+    max-width:             1160px;
+    margin:                0 auto 60px;
+    align-items:           start;
+}
+
+
+/* ============================================================
+   4. CONTACT INFO CARD  (left column)
+   ============================================================ */
+.contact-info-card {
+    background:    #fff;
+    border-radius: 20px;
+    padding:       44px 40px;
+    box-shadow:    0 6px 32px rgba(0, 0, 0, 0.07);
+}
+
+/* Card heading */
+.contact-info-card h3 {
+    font-size:     2rem;
+    font-weight:   700;
+    color:         var(--text-dark);
+    margin-bottom: 6px;
+}
+
+/* Short gold underline decoration below the heading */
+.contact-info-card .gold-rule {
+    width:         48px;
+    height:        2px;
+    background:    var(--accent-gold);
+    margin-bottom: 32px;
+}
+
+
+/* ============================================================
+   5. INFO BLOCKS  (each row: icon badge + label + text)
+   ============================================================ */
+.info-block {
+    display:       flex;
+    gap:           18px;
+    align-items:   flex-start;
+    margin-bottom: 28px;
+}
+
+.info-block:last-of-type { margin-bottom: 0; }
+
+/* Circular gold-tinted icon badge */
+.info-icon {
+    width:           46px;
+    height:          46px;
+    min-width:       46px;          /* prevents shrinking in flex layout */
+    border-radius:   50%;
+    background:      rgba(201, 168, 76, 0.12);
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+    font-size:       1.15rem;
+}
+
+/* Label above the info text (e.g. "OUR LOCATION") */
+.info-text h4 {
+    font-family:    var(--font-body);
+    font-size:      0.72rem;
+    font-weight:    600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color:          var(--accent-gold);
+    margin-bottom:  4px;
+}
+
+/* Info text and links */
+.info-text p,
+.info-text a {
+    font-size:   0.97rem;
+    color:       var(--text-dark);
+    line-height: 1.65;
+}
+
+.info-text a { transition: color 0.3s; }
+.info-text a:hover { color: var(--accent-gold); }
+
+/* Thin divider line between info blocks */
+.info-divider {
+    border:     none;
+    border-top: 1px solid #f0ebe3;
+    margin:     24px 0;
+}
+
+
+/* ============================================================
+   6. OPENING HOURS MINI-GRID
+   — Two-column grid: day name | time.
+   — .hours-row uses display: contents so its two child spans
+     participate directly in the parent grid (not nested).
+   ============================================================ */
+.hours-grid {
+    display:               grid;
+    grid-template-columns: 1fr 1fr; /* day | time */
+    gap:                   6px 20px;
+    margin-top:            10px;
+}
+
+/* display: contents makes child spans slot into the parent grid */
+.hours-row { display: contents; }
+
+/* Day name cell */
+.hours-day {
+    font-size:     0.88rem;
+    font-weight:   500;
+    color:         var(--text-dark);
+    padding:       5px 0;
+    border-bottom: 1px solid #f5f0e8;
+}
+
+/* Time cell */
+.hours-time {
+    font-size:     0.88rem;
+    color:         var(--text-muted);
+    padding:       5px 0;
+    border-bottom: 1px solid #f5f0e8;
+}
+
+/* Note that spans both columns (e.g. holiday warning) */
+.hours-note {
+    font-size:   0.75rem;
+    color:       var(--accent-orange);
+    font-style:  italic;
+    grid-column: 1 / -1; /* spans full width */
+    margin-top:  2px;
+}
+
+
+/* ============================================================
+   7. MAP WRAPPER  (right column)
+   — position: sticky keeps the map visible while the user
+     scrolls through the tall info card on the left.
+   — overflow: hidden clips the iframe to the rounded corners.
+   ============================================================ */
+.map-wrapper {
+    background:    #fff;
+    border-radius: 20px;
+    overflow:      hidden;
+    box-shadow:    0 6px 32px rgba(0, 0, 0, 0.07);
+    position:      sticky;
+    top:           96px; /* 72px navbar height + 24px breathing room */
+}
+
+/* Label strip above the iframe */
+.map-label {
+    padding:       18px 24px;
+    display:       flex;
+    align-items:   center;
+    gap:           10px;
+    border-bottom: 1px solid #f0ebe3;
+}
+
+.map-label span {
+    font-size:      0.8rem;
+    font-weight:    600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color:          var(--text-dark);
+}
+
+/* "Get Directions" pill button — pushes to the right via margin-left: auto */
+.map-label a.directions-btn {
+    margin-left:    auto;
+    font-size:      0.75rem;
+    font-weight:    600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color:          var(--accent-gold);
+    border:         1px solid var(--accent-gold);
+    padding:        6px 16px;
+    border-radius:  50px;
+    transition:     background 0.3s, color 0.3s;
+}
+
+.map-label a.directions-btn:hover {
+    background: var(--accent-gold);
+    color:      #fff;
+}
+
+/* Google Maps iframe — fills the card, no border */
+.map-wrapper iframe {
+    display: block;
+    width:   100%;
+    height:  480px;
+    border:  none;
+}
+
+
+/* ============================================================
+   8. ENQUIRY FORM SECTION  (below the two-column grid)
+   — Centred white card with the same style as the booking form.
+   ============================================================ */
+.contact-form-section {
+    max-width:     760px;
+    margin:        0 auto;
+    background:    #fff;
+    border-radius: 20px;
+    padding:       52px 48px;
+    box-shadow:    0 6px 32px rgba(0, 0, 0, 0.07);
+}
+
+/* Section heading centred inside the card */
+.contact-form-section .section-title {
+    font-family:   var(--font-display);
+    font-size:     clamp(1.8rem, 4vw, 2.8rem);
+    font-weight:   700;
+    color:         var(--text-dark);
+    text-align:    center;
+    margin-bottom: 8px;
+}
+
+.contact-form-section .section-subtitle {
+    font-size:     1rem;
+    font-weight:   300;
+    color:         var(--text-muted);
+    text-align:    center;
+    margin-bottom: 36px;
+    line-height:   1.75;
+}
+
+
+/* ============================================================
+   9. FORM CONTROLS  (enquiry form fields)
+   — Same visual style as booking_form.html.
+   ============================================================ */
+
+/* 2-column form grid */
+.booking-form {
+    display:               grid;
+    grid-template-columns: 1fr 1fr;
+    gap:                   22px;
+}
+
+.form-group.full-width { grid-column: 1 / -1; }
+
+.form-group { display: flex; flex-direction: column; }
+
+.form-group label {
+    font-size:      0.82rem;
+    font-weight:    600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color:          var(--text-dark);
+    margin-bottom:  8px;
+}
+
+.form-control {
+    width:         100%;
+    padding:       13px 16px;
+    border:        1px solid #e0e0e0;
+    border-radius: 10px;
+    font-family:   var(--font-body);
+    font-size:     0.95rem;
+    color:         var(--text-dark);
+    background:    #fafafa;
+    outline:       none;
+    transition:    border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--accent-gold);
+    box-shadow:   0 0 0 3px rgba(201, 168, 76, 0.15);
+    background:   #fff;
+}
+
+.form-control::placeholder { color: #bbb; }
+
+textarea.form-control {
+    min-height: 130px;
+    resize:     vertical;
+}
+
+.form-submit {
+    grid-column: 1 / -1;
+    text-align:  center;
+    margin-top:  8px;
+}
+
+
+/* ============================================================
+   10. RESPONSIVE — WIDE TABLET  (max-width: 900px)
+   — Stack the info card and map vertically.
+   ============================================================ */
+@media (max-width: 900px) {
+    .contact-grid { grid-template-columns: 1fr; }
+
+    /* Map no longer needs to be sticky when stacked */
+    .map-wrapper          { position: static; }
+    .map-wrapper iframe   { height: 360px; }
+}
+
+
+/* ============================================================
+   11. RESPONSIVE — TABLET  (max-width: 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+    .contact-section       { padding: 60px 20px 80px; }
+    .contact-info-card     { padding: 32px 24px; }
+    .contact-form-section  { padding: 36px 24px; }
+
+    /* Single-column form */
+    .booking-form          { grid-template-columns: 1fr; }
+    .form-group.full-width { grid-column: 1; }
+    .form-submit           { grid-column: 1; }
+}
+
+
+/* ============================================================
+   12. RESPONSIVE — MOBILE  (max-width: 480px)
+   ============================================================ */
+@media (max-width: 480px) {
+    /* Hours grid: stack day above time in one column */
+    .hours-grid  { grid-template-columns: 1fr; }
+    .hours-time  { border-bottom: none; padding-top: 0; color: var(--accent-gold); }
+    .hours-day   { border-bottom: none; font-weight: 600; }
+
+    /* Shorter map on very small screens */
+    .map-wrapper iframe { height: 280px; }
+}

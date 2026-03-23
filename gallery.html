@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery | Parvati Lawns</title>
+    <!-- base.css: shared navbar, footer, buttons, reset -->
+    <link rel="stylesheet" href="css/base.css">
+    <!-- gallery.css: gallery grid layout, tile hover, lightbox trigger styles -->
+    <link rel="stylesheet" href="css/gallery.css">
+    <!-- Font Awesome: zoom icon shown on gallery tile hover -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Page header background image for Gallery page -->
+    <style>
+        .page-header { background-image: url('images/lawn3.png'); }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================
+         NAVIGATION BAR
+         ===================================================== -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="logo">Parvati Lawns</a>
+        <div class="menu-toggle" id="menuToggle">&#9776;</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="booking_form.html" class="btn-nav">Book Now</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- =====================================================
+         PAGE HEADER BANNER
+         ===================================================== -->
+    <header class="page-header">
+        <div class="overlay"></div>
+        <div class="header-content reveal">
+            <h1>Photo Gallery</h1>
+            <p>A glimpse into the magical moments celebrated at Parvati Lawns.</p>
+        </div>
+    </header>
+
+
+    <!-- =====================================================
+         GALLERY GRID SECTION
+
+         Each .gallery-item contains:
+           img              : the photo
+           .gallery-overlay : dark hover overlay + zoom icon
+
+         Clicking any tile opens the full-screen lightbox.
+         Lightbox is built and managed entirely in gallery.js.
+
+         Close lightbox by:
+           - Clicking the dark overlay
+           - Clicking the X button (top-right)
+           - Pressing the Escape key
+         ===================================================== -->
+    <section class="gallery-section">
+        <div class="gallery-grid">
+
+            <!-- Tile 1 -->
+            <div class="gallery-item reveal">
+                <img src="images/lawn1.png" alt="Wedding stage with floral decorations">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+
+            <!-- Tile 2 -->
+            <div class="gallery-item reveal">
+                <img src="images/lawn2.png" alt="Elegant outdoor wedding mandap with chandeliers">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+
+            <!-- Tile 3 -->
+            <div class="gallery-item reveal">
+                <img src="images/lawn3.png" alt="Blue-lit reception stage setup">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+
+            <!-- Tile 4 -->
+            <div class="gallery-item reveal">
+                <img src="images/lawn4.png" alt="Orange-lit wedding stage with arches">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+
+            <!-- Tile 5 -->
+            <div class="gallery-item reveal">
+                <img src="images/lawn5.png" alt="Intimate indoor wedding stage with candles">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+
+            <!-- Tile 6 -->
+            <div class="gallery-item reveal">
+                <img src="images/lawn6.png" alt="Floral entrance gateway with hanging flowers">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-col reveal">
+                <h4>Parvati Lawns</h4>
+                <p>Your premier destination for weddings, corporate events, and grand
+                celebrations. Making memories that last a lifetime.</p>
+            </div>
+            <div class="footer-col reveal">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="booking_form.html">Book Now</a></li>
+                </ul>
+            </div>
+            <div class="footer-col reveal">
+                <h4>Contact Us</h4>
+                <ul class="footer-links">
+                    <li>&#128205; PM2W+66P, Old Mumbai - Pune Hwy,<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Talegaon Dabhade Rural, MH 410506</li>
+                    <li>&#128222; <a href="tel:+919371020911">+91 93710 20911</a></li>
+                    <li>&#9993; <a href="mailto:info@parvatilawns.com">info@parvatilawns.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Parvati Lawns. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- =====================================================
+         SCRIPTS
+         navbar.js        : scroll effect, hamburger, active link
+         scroll-reveal.js : fade-in on scroll
+         gallery.js       : full-screen lightbox viewer
+         ===================================================== -->
+    <script src="js/navbar.js"></script>
+    <script src="js/scroll-reveal.js"></script>
+    <script src="js/gallery.js"></script>
+
+</body>
+</html>

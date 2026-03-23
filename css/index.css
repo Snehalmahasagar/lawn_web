@@ -1,0 +1,476 @@
+/* ============================================================
+   PARVATI LAWNS — HOME PAGE STYLES
+   File: css/index.css
+
+   PURPOSE:
+   Styles that belong ONLY to index.html (the home page).
+   Loaded after base.css, so CSS variables and shared styles
+   are already available.
+
+   LOAD ORDER in index.html:
+     <link rel="stylesheet" href="css/base.css">
+     <link rel="stylesheet" href="css/index.css">
+
+   TABLE OF CONTENTS:
+   1.  Hero Section Wrapper
+   2.  Slider Layers & Ken-Burns Keyframe
+   3.  Hero Overlay
+   4.  Hero Text Content (label, h1, divider, p, buttons)
+   5.  Slider Dot Indicators
+   6.  Scroll Hint Arrow
+   7.  Stats Banner
+   8.  Services Preview Section
+   9.  Responsive — Tablet  (max-width: 768px)
+   10. Responsive — Mobile  (max-width: 480px)
+   ============================================================ */
+
+
+/* ============================================================
+   1. HERO SECTION WRAPPER
+   — Full-viewport container that holds the slider, overlay,
+     text content, dots, and scroll hint.
+   ============================================================ */
+.hero {
+    position:   relative;
+    width:      100%;
+    height:     100vh;    /* fill the whole screen height */
+    min-height: 580px;    /* prevent it becoming too short on landscape mobile */
+    overflow:   hidden;   /* clip anything that sticks out */
+}
+
+
+/* ============================================================
+   2. SLIDER LAYERS & KEN-BURNS KEYFRAME
+
+   HOW THE CSS-ONLY AUTO SLIDER WORKS:
+   ┌─────────────────────────────────────────────────────────┐
+   │ • .hero-slider is a full-size absolute container.       │
+   │ • Inside it, 5 .slide divs are stacked on top of each  │
+   │   other (all position: absolute; inset: 0).             │
+   │ • Each .slide has opacity: 0 by default — invisible.   │
+   │ • The @keyframes slideShow animation fades each slide   │
+   │   from opacity 0 → 1 → 1 → 0 over a 30-second cycle.  │
+   │ • animation-delay staggers them by 6s each:            │
+   │     Slide 1  delay  0s  → visible  0s – 6s             │
+   │     Slide 2  delay  6s  → visible  6s – 12s            │
+   │     Slide 3  delay 12s  → visible 12s – 18s            │
+   │     Slide 4  delay 18s  → visible 18s – 24s            │
+   │     Slide 5  delay 24s  → visible 24s – 30s → loops    │
+   │ • Ken-Burns: each slide slowly zooms out while visible  │
+   │   (scale 1.08 → 1.00), giving a cinematic feel.        │
+   └─────────────────────────────────────────────────────────┘
+
+   The actual background-image URLs are set in a <style> block
+   inside index.html so images load from the correct path
+   (or as base64 data-URIs for offline use).
+   ============================================================ */
+
+/* Container that holds all 5 stacked slide layers */
+.hero-slider {
+    position: absolute;
+    inset:    0;    /* top: 0; right: 0; bottom: 0; left: 0 */
+    z-index:  0;    /* below overlay and text */
+}
+
+/* Individual slide — invisible and slightly zoomed-in by default */
+.slide {
+    position:            absolute;
+    inset:               0;
+    background-size:     cover;
+    background-position: center center;
+    background-repeat:   no-repeat;
+
+    opacity:   0;          /* hidden — animation makes it visible */
+    transform: scale(1.08); /* Ken-Burns start: slightly zoomed in */
+
+    /* Each slide runs a 30-second loop (6s × 5 slides) */
+    animation: slideShow 30s infinite;
+}
+
+/*
+   KEYFRAME MATH:
+   Total cycle = 30s. Each slide is active for 6s = 20% of cycle.
+     0%  = start of this slide's turn  → fade-in begins
+     3%  = 0.9s in                     → fully visible, zoom relaxing
+     17% = 5.1s in                     → still visible, zoom complete
+     20% = 6s in                       → fade-out complete, next slide starts
+   100%  = back to start               → wait invisibly for next loop
+*/
+@keyframes slideShow {
+    0%   { opacity: 0;  transform: scale(1.08); } /* fade in  */
+    3%   { opacity: 1;  transform: scale(1.05); } /* visible  */
+    17%  { opacity: 1;  transform: scale(1.00); } /* relaxed  */
+    20%  { opacity: 0;  transform: scale(1.00); } /* fade out */
+    100% { opacity: 0;  transform: scale(1.08); } /* waiting  */
+}
+
+/* Stagger animation-delay so each slide is visible one at a time */
+.slide:nth-child(1) { animation-delay:  0s; }
+.slide:nth-child(2) { animation-delay:  6s; }
+.slide:nth-child(3) { animation-delay: 12s; }
+.slide:nth-child(4) { animation-delay: 18s; }
+.slide:nth-child(5) { animation-delay: 24s; }
+
+
+/* ============================================================
+   3. HERO OVERLAY
+   — A dark gradient that sits between the slider images and
+     the text content. Ensures white text is always readable
+     regardless of how bright or light the background image is.
+   ============================================================ */
+.hero-overlay {
+    position: absolute;
+    inset:    0;
+    z-index:  1; /* above slider, below text */
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.10)  0%,   /* barely dark at top    */
+        rgba(0, 0, 0, 0.45) 55%,   /* medium in the middle  */
+        rgba(0, 0, 0, 0.72) 100%   /* darkest at the bottom */
+    );
+}
+
+
+/* ============================================================
+   4. HERO TEXT CONTENT
+   — Centred column of elements: pill label → h1 → gold rule
+     → tagline → CTA buttons.
+   — Each element has a staggered fadeUp animation on page load.
+   ============================================================ */
+
+/* Outer flex column — centred, sits above overlay (z-index: 2) */
+.hero-content {
+    position:        relative;
+    z-index:         2;
+    display:         flex;
+    flex-direction:  column;
+    align-items:     center;
+    justify-content: center;
+    text-align:      center;
+    height:          100%;
+    padding:         0 24px;
+    color:           #fff;
+}
+
+/* Small gold bordered pill label above the main heading */
+.hero-label {
+    display:        inline-block;
+    font-family:    var(--font-body);
+    font-size:      0.75rem;
+    font-weight:    500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color:          var(--accent-gold);
+    border:         1px solid var(--accent-gold);
+    padding:        6px 20px;
+    border-radius:  50px;
+    margin-bottom:  24px;
+    animation:      fadeUp 1s ease 0.3s both; /* slides up after 0.3s */
+}
+
+/* Main heading — fluid font size from 2.4rem (mobile) to 5.5rem (desktop) */
+.hero-content h1 {
+    font-size:     clamp(2.4rem, 6vw, 5.5rem);
+    font-weight:   700;
+    line-height:   1.15;
+    max-width:     860px;
+    margin-bottom: 20px;
+    text-shadow:   0 2px 24px rgba(0, 0, 0, 0.45);
+    animation:     fadeUp 1s ease 0.5s both;
+}
+
+/* Thin gold horizontal rule between heading and tagline */
+.hero-divider {
+    width:         80px;
+    height:        2px;
+    background:    var(--accent-gold);
+    margin:        0 auto 20px;
+    animation:     fadeUp 1s ease 0.65s both;
+}
+
+/* Supporting tagline paragraph */
+.hero-content p {
+    font-size:     clamp(1rem, 2vw, 1.2rem);
+    font-weight:   300;
+    max-width:     560px;
+    line-height:   1.75;
+    color:         rgba(255, 255, 255, 0.88);
+    margin-bottom: 42px;
+    animation:     fadeUp 1s ease 0.85s both;
+}
+
+/* Row of CTA buttons */
+.hero-buttons {
+    display:         flex;
+    gap:             16px;
+    flex-wrap:       wrap;
+    justify-content: center;
+    animation:       fadeUp 1s ease 1.05s both;
+}
+
+/* Fade-up entrance animation used by all hero text elements above */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0);    }
+}
+
+
+/* ============================================================
+   5. SLIDER DOT INDICATORS
+   — Five small circles at the bottom of the hero.
+   — Each dot pulses gold exactly when its corresponding slide
+     is active, using the same animation-delay as the slides.
+   — @keyframes dotActive mirrors the timing of @keyframes
+     slideShow (same 30s cycle, same 20% active window).
+   ============================================================ */
+
+/* Row of dots — absolutely centred at the bottom */
+.slider-dots {
+    position:  absolute;
+    bottom:    32px;
+    left:      50%;
+    transform: translateX(-50%);
+    z-index:   3;
+    display:   flex;
+    gap:       10px;
+}
+
+/* Individual dot */
+.dot {
+    width:         9px;
+    height:        9px;
+    border-radius: 50%;
+    background:    rgba(255, 255, 255, 0.35); /* dim/inactive colour */
+    animation:     dotActive 30s infinite;     /* same cycle as slides */
+}
+
+/* Gold pulse when active, grey when inactive */
+@keyframes dotActive {
+    0%   { background: var(--accent-gold); transform: scale(1.5); }
+    3%   { background: var(--accent-gold); transform: scale(1.5); }
+    17%  { background: var(--accent-gold); transform: scale(1.5); }
+    20%  { background: rgba(255, 255, 255, 0.35); transform: scale(1); }
+    100% { background: rgba(255, 255, 255, 0.35); transform: scale(1); }
+}
+
+/* Match each dot's delay to its corresponding slide */
+.dot:nth-child(1) { animation-delay:  0s; }
+.dot:nth-child(2) { animation-delay:  6s; }
+.dot:nth-child(3) { animation-delay: 12s; }
+.dot:nth-child(4) { animation-delay: 18s; }
+.dot:nth-child(5) { animation-delay: 24s; }
+
+
+/* ============================================================
+   6. SCROLL HINT ARROW
+   — A small "Scroll ↓" indicator at the bottom-right of the hero.
+   — Bounces continuously to attract attention.
+   — Hidden on mobile to save space.
+   ============================================================ */
+.scroll-hint {
+    position:       absolute;
+    bottom:         80px;
+    right:          44px;
+    z-index:        3;
+    display:        flex;
+    flex-direction: column;
+    align-items:    center;
+    gap:            5px;
+    color:          rgba(255, 255, 255, 0.5);
+    font-size:      0.62rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    animation:      bounceDown 2s ease infinite;
+}
+
+.scroll-hint i { font-size: 1.1rem; }
+
+@keyframes bounceDown {
+    0%,  100% { transform: translateY(0);   }
+    50%        { transform: translateY(7px); }
+}
+
+
+/* ============================================================
+   7. STATS BANNER
+   — Dark strip directly below the hero.
+   — 4 stat items in a horizontal flex row (wraps on mobile).
+   ============================================================ */
+.stats-banner {
+    background:      var(--bg-dark);
+    display:         flex;
+    justify-content: center;
+    flex-wrap:       wrap;
+}
+
+/* Individual stat */
+.stat-item {
+    flex:      1;
+    min-width: 160px;
+    max-width: 260px;
+    text-align: center;
+    padding:    36px 20px;
+    color:      #fff;
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.stat-item:last-child { border-right: none; }
+
+/* Large gold number */
+.stat-number {
+    font-family:  var(--font-display);
+    font-size:    2.8rem;
+    font-weight:  700;
+    color:        var(--accent-gold);
+    line-height:  1;
+}
+
+/* Small uppercase label below the number */
+.stat-label {
+    font-size:      0.72rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color:          rgba(255, 255, 255, 0.45);
+    margin-top:     8px;
+}
+
+
+/* ============================================================
+   8. SERVICES PREVIEW SECTION
+   — 3 cards previewing the main service categories.
+   — Each card lifts on hover and has a gold underline
+     that slides in from the left.
+   ============================================================ */
+.services-section {
+    padding:    100px 40px;
+    background: var(--bg-cream);
+    text-align: center;
+}
+
+/* Small uppercase eyebrow label above section heading */
+.section-label {
+    display:        inline-block;
+    font-size:      0.72rem;
+    font-weight:    600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color:          var(--accent-gold);
+    margin-bottom:  10px;
+}
+
+.section-title {
+    font-size:     clamp(2rem, 4vw, 3.2rem);
+    font-weight:   700;
+    color:         var(--text-dark);
+    margin-bottom: 14px;
+}
+
+.section-subtitle {
+    font-size:   1rem;
+    font-weight: 300;
+    color:       var(--text-muted);
+    max-width:   500px;
+    margin:      0 auto 60px;
+    line-height: 1.75;
+}
+
+/* Auto-fit 3-column grid — collapses on smaller screens */
+.services-grid {
+    display:               grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap:       28px;
+    max-width: 1100px;
+    margin:    0 auto;
+}
+
+/* White card with subtle shadow */
+.service-card {
+    background:    #fff;
+    border-radius: 16px;
+    padding:       46px 32px;
+    box-shadow:    0 4px 20px rgba(0, 0, 0, 0.06);
+    transition:    transform 0.35s ease, box-shadow 0.35s ease;
+    position:      relative;
+    overflow:      hidden; /* needed for ::before underline clip */
+}
+
+/* Gold gradient bottom-border — hidden by default, slides in on hover */
+.service-card::before {
+    content:          '';
+    position:         absolute;
+    bottom:           0;
+    left:             0;
+    right:            0;
+    height:           3px;
+    background:       linear-gradient(90deg, var(--accent-gold), var(--accent-orange));
+    transform:        scaleX(0);       /* starts at zero width */
+    transform-origin: left;
+    transition:       transform 0.4s ease;
+}
+
+/* On hover: underline slides in, card lifts */
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover {
+    transform:  translateY(-8px);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.13);
+}
+
+.service-icon {
+    font-size:     2.8rem;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size:     1.5rem;
+    font-weight:   700;
+    color:         var(--text-dark);
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    font-size:   0.95rem;
+    color:       var(--text-muted);
+    line-height: 1.75;
+}
+
+/* Centred "View All" button row below the grid */
+.view-all-wrap {
+    text-align: center;
+    margin-top: 56px;
+}
+
+
+/* ============================================================
+   9. RESPONSIVE — TABLET  (max-width: 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+    /* Hide scroll hint — not enough room on small screens */
+    .scroll-hint { display: none; }
+
+    /* Stats: 2 per row, remove side borders, add bottom borders */
+    .stat-item {
+        min-width:    50%;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .stat-item:last-child { border-bottom: none; }
+
+    /* Services section: tighter padding */
+    .services-section { padding: 70px 20px; }
+}
+
+
+/* ============================================================
+   10. RESPONSIVE — MOBILE  (max-width: 480px)
+   ============================================================ */
+@media (max-width: 480px) {
+    /* Slightly smaller h1 on very small screens */
+    .hero-content h1 { font-size: 2rem; }
+
+    /* Stack CTA buttons vertically */
+    .hero-buttons      { flex-direction: column; align-items: center; }
+    .hero-buttons .btn { width: 100%; max-width: 280px; text-align: center; }
+
+    /* Stats: 1 per row */
+    .stat-item { min-width: 100%; }
+}

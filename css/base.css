@@ -1,0 +1,440 @@
+/* ============================================================
+   PARVATI LAWNS — BASE STYLESHEET
+   File: css/base.css
+
+   PURPOSE:
+   This file contains ONLY the styles that are shared across
+   every single page of the website — navbar, footer, buttons,
+   page header banner, scroll-reveal, and global resets.
+
+   EVERY HTML page links to this file first, then its own
+   page-specific CSS file second.
+
+   LOAD ORDER IN HTML:
+     <link rel="stylesheet" href="css/base.css">
+     <link rel="stylesheet" href="css/[page-name].css">
+
+   TABLE OF CONTENTS:
+   1.  Google Fonts Import
+   2.  CSS Variables  (brand colours, fonts — edit here to retheme)
+   3.  Reset & Base Styles
+   4.  Navbar
+   5.  Page Header Banner  (inner-page title banner)
+   6.  Footer
+   7.  Shared Button Styles
+   8.  Scroll Reveal Utility  (.reveal / .visible)
+   9.  Responsive — Tablet  (max-width: 768px)
+   10. Responsive — Mobile  (max-width: 480px)
+   ============================================================ */
+
+
+/* ============================================================
+   1. GOOGLE FONTS IMPORT
+   — Loads both brand fonts from Google Fonts CDN.
+   — Cormorant Garamond = elegant serif for all headings (h1–h4)
+   — Jost               = clean sans-serif for all body text
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap');
+
+
+/* ============================================================
+   2. CSS VARIABLES
+   — All brand colours and font names live here.
+   — To retheme the entire site, change values in this block only.
+   — Every page inherits these because base.css is loaded first.
+   ============================================================ */
+:root {
+    /* --- Brand Colours --- */
+    --accent-gold:   #C9A84C;  /* primary gold — buttons, highlights, active links */
+    --accent-orange: #E07B39;  /* warm orange — hover states, holiday note          */
+    --accent-rose:   #C8526F;  /* rose — reserved for future accent use             */
+    --text-dark:     #1A1A1A;  /* near-black — all headings and body text           */
+    --text-muted:    #777777;  /* grey — secondary/supporting body copy             */
+    --bg-cream:      #FAF6F0;  /* warm off-white — main page background             */
+    --bg-dark:       #111111;  /* near-black — stats banner and footer              */
+
+    /* --- Typography --- */
+    --font-display: 'Cormorant Garamond', serif; /* used for h1–h4 */
+    --font-body:    'Jost', sans-serif;          /* used for all other text */
+}
+
+
+/* ============================================================
+   3. RESET & BASE STYLES
+   — Removes inconsistent browser default margins/padding.
+   — Sets the global box-model, font, scroll behaviour.
+   ============================================================ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box; /* padding and border included in element width */
+    margin:     0;
+    padding:    0;
+}
+
+html {
+    scroll-behavior: smooth; /* smooth scrolling when clicking anchor links */
+}
+
+body {
+    font-family: var(--font-body);
+    background:  var(--bg-cream);
+    color:       var(--text-dark);
+    overflow-x:  hidden; /* stop any accidental horizontal scroll */
+    line-height: 1.6;
+}
+
+/* All heading tags use the display serif font */
+h1, h2, h3, h4 {
+    font-family: var(--font-display);
+}
+
+/* Remove underline from all anchor tags */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Make all images block-level and responsive by default */
+img {
+    display:   block;
+    max-width: 100%;
+    height:    auto;
+}
+
+
+/* ============================================================
+   4. NAVBAR
+   — Fixed at the top of every page (z-index: 1000).
+   — Starts transparent so the hero/banner image shows through.
+   — js/navbar.js adds the .scrolled class after 50px of scroll,
+     which switches it to a solid dark frosted-glass background.
+   — js/navbar.js handles the mobile hamburger (.menu-toggle).
+   ============================================================ */
+.navbar {
+    position:        fixed;
+    top:             0;
+    left:            0;
+    right:           0;
+    z-index:         1000;
+    display:         flex;
+    align-items:     center;
+    justify-content: space-between;
+    padding:         0 48px;
+    height:          72px;
+
+    /* Transparent by default — hero image visible through it */
+    background:  transparent;
+    transition:  background 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* .scrolled is added by js/navbar.js when scrollY > 50px */
+.navbar.scrolled {
+    background:      rgba(20, 20, 20, 0.94);
+    backdrop-filter: blur(12px);
+    box-shadow:      0 2px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Brand logo text */
+.logo {
+    font-family:    var(--font-display);
+    font-size:      1.85rem;
+    font-weight:    700;
+    color:          #fff;
+    letter-spacing: 1px;
+}
+
+/* Horizontal list of nav links */
+.nav-links {
+    display:     flex;
+    gap:         36px;
+    list-style:  none;
+    align-items: center;
+}
+
+.nav-links a {
+    color:          rgba(255, 255, 255, 0.88);
+    font-size:      0.82rem;
+    font-weight:    500;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    transition:     color 0.3s;
+}
+
+/* Hover state and active page link are both gold */
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--accent-gold);
+}
+
+/* "Book Now" pill button — styled differently from plain links */
+.btn-nav {
+    background:    var(--accent-gold) !important;
+    color:         #fff !important;
+    padding:       10px 26px;
+    border-radius: 50px;
+    transition:    background 0.3s ease, transform 0.25s ease !important;
+}
+
+.btn-nav:hover {
+    background: var(--accent-orange) !important;
+    transform:  translateY(-2px);
+    color:      #fff !important;
+}
+
+/* Hamburger toggle icon — hidden on desktop, shown on mobile */
+.menu-toggle {
+    display:     none;
+    font-size:   1.8rem;
+    color:       #fff;
+    cursor:      pointer;
+    user-select: none; /* prevents text selection on tap */
+}
+
+
+/* ============================================================
+   5. PAGE HEADER BANNER
+   — Used on every inner page (services, gallery, packages,
+     booking, contact) as a shorter hero title banner.
+   — Background image is set per-page via a <style> block in
+     each page's own <head> section.
+   — The dark .overlay div sits between the image and text
+     to ensure the white heading is always readable.
+   ============================================================ */
+.page-header {
+    position:        relative;
+    min-height:      42vh;
+    padding-top:     120px; /* clears the 72px fixed navbar + extra breathing room */
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+    text-align:      center;
+    background-size:     cover;
+    background-position: center;
+    color: #fff;
+}
+
+/* Semi-transparent dark layer over the background image */
+.page-header .overlay {
+    position:   absolute;
+    inset:      0;
+    background: rgba(26, 26, 26, 0.68);
+    z-index:    0;
+}
+
+/* Text content sits above the overlay */
+.page-header .header-content {
+    position: relative;
+    z-index:  1;
+    padding:  0 24px 60px;
+}
+
+.page-header h1 {
+    font-size:     clamp(2.2rem, 5vw, 3.8rem); /* fluid — scales with viewport */
+    font-weight:   700;
+    margin-bottom: 12px;
+    text-shadow:   0 2px 16px rgba(0, 0, 0, 0.4);
+}
+
+.page-header p {
+    font-size:   1.05rem;
+    font-weight: 300;
+    color:       rgba(255, 255, 255, 0.85);
+}
+
+
+/* ============================================================
+   6. FOOTER
+   — 3-column grid: brand blurb | quick links | contact info.
+   — Shared by every page, styled once here.
+   ============================================================ */
+.footer {
+    background: #0f0f0f;
+    color:      rgba(255, 255, 255, 0.65);
+}
+
+/* 3-column auto-fit grid */
+.footer-top {
+    display:               grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap:       40px;
+    padding:   70px 60px;
+    max-width: 1200px;
+    margin:    0 auto;
+}
+
+/* Column heading */
+.footer-col h4 {
+    font-family:   var(--font-display);
+    font-size:     1.5rem;
+    color:         #fff;
+    margin-bottom: 16px;
+}
+
+.footer-col p {
+    font-size:   0.9rem;
+    line-height: 1.85;
+}
+
+/* Footer navigation list */
+.footer-links { list-style: none; }
+
+.footer-links li {
+    font-size:     0.9rem;
+    margin-bottom: 10px;
+    line-height:   1.5;
+}
+
+.footer-links a {
+    color:      rgba(255, 255, 255, 0.6);
+    transition: color 0.3s;
+}
+
+.footer-links a:hover { color: var(--accent-gold); }
+
+/* Copyright bar at the very bottom */
+.footer-bottom {
+    text-align:  center;
+    padding:     20px;
+    font-size:   0.78rem;
+    border-top:  1px solid rgba(255, 255, 255, 0.06);
+    color:       rgba(255, 255, 255, 0.3);
+}
+
+
+/* ============================================================
+   7. SHARED BUTTON STYLES
+   — .btn is the base class; add .btn-primary, .btn-secondary,
+     or .btn-outline for different visual variants.
+   — Used on hero CTAs, section links, package cards, forms.
+   ============================================================ */
+.btn {
+    display:        inline-block;
+    font-family:    var(--font-body);
+    font-size:      0.82rem;
+    font-weight:    600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding:        15px 38px;
+    border-radius:  50px;
+    cursor:         pointer;
+    border:         none;
+    transition:     transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
+}
+
+/* Solid gold — primary action (Book Now, Submit, etc.) */
+.btn-primary {
+    background: var(--accent-gold);
+    color:      #fff;
+    box-shadow: 0 6px 24px rgba(201, 168, 76, 0.4);
+}
+
+.btn-primary:hover {
+    background: #b8932e;
+    transform:  translateY(-3px);
+    box-shadow: 0 12px 32px rgba(201, 168, 76, 0.55);
+}
+
+/* Outlined ghost — secondary action (View Gallery, etc.) */
+.btn-secondary {
+    background:   transparent;
+    color:        #fff;
+    border:       2px solid rgba(255, 255, 255, 0.7);
+}
+
+.btn-secondary:hover {
+    background:   rgba(255, 255, 255, 0.12);
+    border-color: #fff;
+    transform:    translateY(-3px);
+}
+
+/* Dark outline — used inside package cards on light background */
+.btn-outline {
+    background: transparent;
+    color:      var(--text-dark);
+    border:     2px solid var(--text-dark);
+    display:    block;
+    text-align: center;
+}
+
+.btn-outline:hover {
+    background: var(--text-dark);
+    color:      #fff;
+    transform:  translateY(-2px);
+}
+
+
+/* ============================================================
+   8. SCROLL REVEAL UTILITY
+   — Add class .reveal to any element you want to animate in
+     when it scrolls into view.
+   — js/scroll-reveal.js uses IntersectionObserver to add
+     .visible when the element enters the viewport.
+   — CSS handles the actual opacity + translateY transition.
+   ============================================================ */
+.reveal {
+    opacity:    0;
+    transform:  translateY(36px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Added by JS — triggers the animation */
+.reveal.visible {
+    opacity:   1;
+    transform: translateY(0);
+}
+
+
+/* ============================================================
+   9. RESPONSIVE — TABLET  (max-width: 768px)
+   — Shared responsive rules that affect navbar and footer
+     on every page. Page-specific breakpoints are in each
+     page's own CSS file.
+   ============================================================ */
+@media (max-width: 768px) {
+
+    /* Navbar: switch to hamburger layout */
+    .navbar { padding: 0 20px; }
+    .menu-toggle { display: block; } /* show the ☰ icon */
+
+    /* Mobile nav drawer — hidden off-screen by default */
+    /* js/navbar.js toggles the .open class to slide it in */
+    .nav-links {
+        position:       fixed;
+        top:            72px; /* height of navbar */
+        left:           0;
+        right:          0;
+        background:     rgba(20, 20, 20, 0.97);
+        flex-direction: column;
+        gap:            0;
+        padding:        16px 0;
+        transform:      translateY(-110%); /* hidden above viewport */
+        opacity:        0;
+        transition:     transform 0.4s ease, opacity 0.4s ease;
+        pointer-events: none; /* not clickable when hidden */
+    }
+
+    /* .open added by js/navbar.js when hamburger is clicked */
+    .nav-links.open {
+        transform:      translateY(0);
+        opacity:        1;
+        pointer-events: all;
+    }
+
+    /* Full-width links in the mobile drawer */
+    .nav-links li { width: 100%; text-align: center; }
+    .nav-links a  { display: block; padding: 16px 20px; font-size: 1rem; }
+
+    /* Footer: reduce padding */
+    .footer-top { padding: 50px 24px; }
+}
+
+
+/* ============================================================
+   10. RESPONSIVE — MOBILE  (max-width: 480px)
+   ============================================================ */
+@media (max-width: 480px) {
+    /* Footer stack to single column (auto-fit handles it, but
+       ensure no overflow on very small screens) */
+    .footer-top { padding: 40px 16px; }
+}

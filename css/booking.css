@@ -1,0 +1,179 @@
+/* ============================================================
+   PARVATI LAWNS — BOOKING FORM PAGE STYLES
+   File: css/booking.css
+
+   PURPOSE:
+   Styles that belong ONLY to booking_form.html.
+   base.css is loaded first. This file adds only what is
+   unique to the Booking Form page.
+
+   LOAD ORDER in booking_form.html:
+     <link rel="stylesheet" href="css/base.css">
+     <link rel="stylesheet" href="css/booking.css">
+
+   TABLE OF CONTENTS:
+   1.  Page Header Background Image
+   2.  Booking Section Wrapper
+   3.  Booking Container (white card)
+   4.  Section Heading Helpers
+   5.  Booking Form Grid
+   6.  Form Labels & Input Controls
+   7.  Textarea
+   8.  Submit Button Row
+   9.  Responsive — Tablet  (max-width: 768px)
+   ============================================================ */
+
+
+/* ============================================================
+   1. PAGE HEADER BACKGROUND IMAGE
+   ============================================================ */
+.page-header {
+    background-image: url('../images/lawn4.png');
+}
+
+
+/* ============================================================
+   2. BOOKING SECTION WRAPPER
+   — Full-height section with cream background.
+   — Centres the white form card vertically and horizontally.
+   ============================================================ */
+.booking-section {
+    position:        relative;
+    min-height:      100vh;
+    padding:         120px 24px 80px; /* top padding clears the fixed navbar */
+    background:      var(--bg-cream);
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+}
+
+
+/* ============================================================
+   3. BOOKING CONTAINER  (white card that wraps the form)
+   ============================================================ */
+.booking-container {
+    background:    #fff;
+    border-radius: 20px;
+    padding:       52px 48px;
+    max-width:     760px;
+    width:         100%;
+    box-shadow:    0 8px 48px rgba(0, 0, 0, 0.10);
+}
+
+
+/* ============================================================
+   4. SECTION HEADING HELPERS
+   — Same heading pattern used across multiple pages.
+   ============================================================ */
+.section-title {
+    font-family:   var(--font-display);
+    font-size:     clamp(2rem, 4vw, 3rem);
+    font-weight:   700;
+    color:         var(--text-dark);
+    text-align:    center;
+    margin-bottom: 8px;
+}
+
+.section-subtitle {
+    font-size:     1rem;
+    font-weight:   300;
+    color:         var(--text-muted);
+    text-align:    center;
+    margin-bottom: 36px;
+    line-height:   1.75;
+}
+
+
+/* ============================================================
+   5. BOOKING FORM GRID
+   — 2-column grid on desktop; fields with .full-width span both.
+   — Collapses to 1 column on tablet/mobile (see section 9).
+   ============================================================ */
+.booking-form {
+    display:               grid;
+    grid-template-columns: 1fr 1fr;
+    gap:                   22px;
+}
+
+/* Any field that should span the full row */
+.form-group.full-width {
+    grid-column: 1 / -1; /* span all columns */
+}
+
+
+/* ============================================================
+   6. FORM LABELS & INPUT CONTROLS
+   — Consistent look for text, email, tel, date, number,
+     select inputs.
+   — Gold border + glow on focus.
+   ============================================================ */
+.form-group { display: flex; flex-direction: column; }
+
+.form-group label {
+    font-size:      0.82rem;
+    font-weight:    600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color:          var(--text-dark);
+    margin-bottom:  8px;
+}
+
+/* All input/select/textarea share these base styles */
+.form-control {
+    width:         100%;
+    padding:       13px 16px;
+    border:        1px solid #e0e0e0;
+    border-radius: 10px;
+    font-family:   var(--font-body);
+    font-size:     0.95rem;
+    color:         var(--text-dark);
+    background:    #fafafa;
+    outline:       none;
+    transition:    border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Gold glow on focus */
+.form-control:focus {
+    border-color: var(--accent-gold);
+    box-shadow:   0 0 0 3px rgba(201, 168, 76, 0.15);
+    background:   #fff;
+}
+
+/* Placeholder text colour */
+.form-control::placeholder { color: #bbb; }
+
+
+/* ============================================================
+   7. TEXTAREA
+   — Taller min-height and vertical-only resize handle.
+   ============================================================ */
+textarea.form-control {
+    min-height: 130px;
+    resize:     vertical; /* user can make it taller, not wider */
+}
+
+
+/* ============================================================
+   8. SUBMIT BUTTON ROW
+   — Spans both columns and centres the submit button.
+   ============================================================ */
+.form-submit {
+    grid-column: 1 / -1;
+    text-align:  center;
+    margin-top:  8px;
+}
+
+
+/* ============================================================
+   9. RESPONSIVE — TABLET  (max-width: 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+    /* Switch to single-column form layout */
+    .booking-form          { grid-template-columns: 1fr; }
+    .form-group.full-width { grid-column: 1; } /* no longer needs to span 2 */
+    .form-submit           { grid-column: 1; }
+
+    /* Reduce card padding on small screens */
+    .booking-container { padding: 36px 24px; }
+    .booking-section   { padding: 100px 16px 60px; }
+}

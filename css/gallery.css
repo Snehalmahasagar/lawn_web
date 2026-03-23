@@ -1,0 +1,128 @@
+/* ============================================================
+   PARVATI LAWNS — GALLERY PAGE STYLES
+   File: css/gallery.css
+
+   PURPOSE:
+   Styles that belong ONLY to gallery.html.
+   base.css is loaded first (shared navbar, footer, buttons,
+   page-header, scroll-reveal). This file adds only what
+   is unique to the Gallery page.
+
+   LOAD ORDER in gallery.html:
+     <link rel="stylesheet" href="css/base.css">
+     <link rel="stylesheet" href="css/gallery.css">
+
+   TABLE OF CONTENTS:
+   1.  Page Header Background Image
+   2.  Gallery Section Wrapper
+   3.  Gallery Grid
+   4.  Gallery Item (tile) & Hover Overlay
+   5.  Responsive — Tablet  (max-width: 768px)
+   6.  Responsive — Mobile  (max-width: 480px)
+   ============================================================ */
+
+
+/* ============================================================
+   1. PAGE HEADER BACKGROUND IMAGE
+   — Sets the banner photo for the Gallery page.
+   — Base layout styles for .page-header are in base.css.
+   ============================================================ */
+.page-header {
+    background-image: url('../images/lawn3.png');
+}
+
+
+/* ============================================================
+   2. GALLERY SECTION WRAPPER
+   — Adds padding around the image grid.
+   ============================================================ */
+.gallery-section {
+    padding: 60px 40px 100px;
+}
+
+
+/* ============================================================
+   3. GALLERY GRID
+   — Responsive auto-fit grid.
+   — 3 columns on desktop, 2 on tablet, 1 on mobile.
+   ============================================================ */
+.gallery-grid {
+    display:               grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap:       16px;
+    max-width: 1200px;
+    margin:    0 auto;
+}
+
+
+/* ============================================================
+   4. GALLERY ITEM (TILE) & HOVER OVERLAY
+   — Each tile has a fixed aspect ratio (4:3) so all images
+     are uniformly sized regardless of their natural dimensions.
+   — On hover: image zooms slightly and a dark overlay with a
+     magnifier icon fades in.
+   — Clicking a tile opens the lightbox (js/gallery.js).
+   ============================================================ */
+
+/* Tile wrapper */
+.gallery-item {
+    position:      relative;
+    border-radius: 12px;
+    overflow:      hidden;        /* clip image zoom and overlay */
+    aspect-ratio:  4 / 3;         /* consistent proportions */
+    cursor:        pointer;
+}
+
+/* The photo — fills its tile, zooms on hover */
+.gallery-item img {
+    width:      100%;
+    height:     100%;
+    object-fit: cover;           /* crop to fill, never stretch */
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img { transform: scale(1.08); }
+
+/* Dark overlay — invisible by default, fades in on hover */
+.gallery-overlay {
+    position:        absolute;
+    inset:           0;
+    background:      rgba(0, 0, 0, 0); /* transparent by default */
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+    transition:      background 0.35s ease;
+}
+
+/* Magnifier icon inside the overlay */
+.gallery-overlay i {
+    color:      #fff;
+    font-size:  2rem;
+    opacity:    0;
+    transform:  scale(0.7);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* Hover: darken overlay + show icon */
+.gallery-item:hover .gallery-overlay          { background: rgba(0, 0, 0, 0.45); }
+.gallery-item:hover .gallery-overlay i        { opacity: 1; transform: scale(1); }
+
+
+/* ============================================================
+   5. RESPONSIVE — TABLET  (max-width: 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+    .gallery-section { padding: 40px 20px 70px; }
+
+    /* 2-column grid on tablet */
+    .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+}
+
+
+/* ============================================================
+   6. RESPONSIVE — MOBILE  (max-width: 480px)
+   ============================================================ */
+@media (max-width: 480px) {
+    /* Single column on small phones */
+    .gallery-grid { grid-template-columns: 1fr; }
+}

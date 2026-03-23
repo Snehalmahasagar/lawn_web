@@ -1,0 +1,171 @@
+/* ============================================================
+   PARVATI LAWNS — PACKAGES PAGE STYLES
+   File: css/packages.css
+
+   PURPOSE:
+   Styles that belong ONLY to packages.html.
+   base.css is loaded first. This file adds only what is
+   unique to the Packages page.
+
+   LOAD ORDER in packages.html:
+     <link rel="stylesheet" href="css/base.css">
+     <link rel="stylesheet" href="css/packages.css">
+
+   TABLE OF CONTENTS:
+   1.  Page Header Background Image
+   2.  Packages Section Wrapper
+   3.  Packages Grid
+   4.  Package Card (wrapper, hover)
+   5.  Package Header (coloured top strip — price + name)
+   6.  Package Body (feature list + footer CTA)
+   7.  Individual Card Header Colour Overrides
+   8.  Responsive — Tablet  (max-width: 768px)
+   9.  Responsive — Mobile  (max-width: 480px)
+   ============================================================ */
+
+
+/* ============================================================
+   1. PAGE HEADER BACKGROUND IMAGE
+   ============================================================ */
+.page-header {
+    background-image: url('../images/lawn5.png');
+}
+
+
+/* ============================================================
+   2. PACKAGES SECTION WRAPPER
+   ============================================================ */
+.packages-section {
+    padding:    80px 40px;
+    background: var(--bg-cream);
+}
+
+
+/* ============================================================
+   3. PACKAGES GRID
+   — 2-column auto-fit layout on desktop.
+   — Collapses to 1 column on mobile.
+   ============================================================ */
+.packages-grid {
+    display:               grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap:       28px;
+    max-width: 1100px;
+    margin:    0 auto;
+}
+
+
+/* ============================================================
+   4. PACKAGE CARD
+   — White card with rounded corners and a subtle shadow.
+   — Lifts on hover for a tactile feel.
+   ============================================================ */
+.package-card {
+    background:    #fff;
+    border-radius: 16px;
+    overflow:      hidden; /* clips the coloured header top edge */
+    box-shadow:    0 6px 24px rgba(0, 0, 0, 0.08);
+    transition:    transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.package-card:hover {
+    transform:  translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+}
+
+
+/* ============================================================
+   5. PACKAGE HEADER  (coloured top strip)
+   — Contains the package name and price.
+   — Each card overrides the background colour below (section 7).
+   ============================================================ */
+.package-header {
+    background: var(--text-dark); /* default — overridden per card */
+    color:      #fff;
+    padding:    32px 28px;
+    text-align: center;
+}
+
+.package-header h3 {
+    font-size:     1.6rem;
+    font-weight:   700;
+    margin-bottom: 10px;
+}
+
+/* Large gold price */
+.package-price {
+    font-family:  var(--font-display);
+    font-size:    2.2rem;
+    font-weight:  700;
+    color:        var(--accent-gold);
+}
+
+/* Small "/event" suffix after the price */
+.package-price span {
+    font-size:   1rem;
+    font-weight: 400;
+    color:       rgba(255, 255, 255, 0.6);
+}
+
+
+/* ============================================================
+   6. PACKAGE BODY  (feature list + CTA button)
+   ============================================================ */
+.package-body {
+    padding: 28px;
+}
+
+/* Feature list — no bullets; custom checkmark via ::before */
+.package-features {
+    list-style:    none;
+    margin-bottom: 24px;
+}
+
+.package-features li {
+    padding:       10px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size:     0.92rem;
+    color:         var(--text-muted);
+}
+
+/* Gold checkmark before each feature */
+.package-features li::before {
+    content:     '✓  ';
+    color:       var(--accent-gold);
+    font-weight: 700;
+}
+
+/* Remove bottom border from last item */
+.package-features li:last-child { border-bottom: none; }
+
+.package-footer { margin-top: 8px; }
+
+
+/* ============================================================
+   7. INDIVIDUAL CARD HEADER COLOUR OVERRIDES
+   — Each package card gets a unique accent colour on its
+     header strip. Assigned via a modifier class on the card.
+   ============================================================ */
+.package-card.wedding    .package-header { background: #2b2b2b; }
+.package-card.reception  .package-header { background: var(--accent-gold); }
+.package-card.engagement .package-header { background: var(--text-dark); }
+.package-card.birthday   .package-header { background: var(--accent-orange); }
+
+
+/* ============================================================
+   8. RESPONSIVE — TABLET  (max-width: 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+    .packages-section { padding: 60px 20px; }
+}
+
+
+/* ============================================================
+   9. RESPONSIVE — MOBILE  (max-width: 480px)
+   ============================================================ */
+@media (max-width: 480px) {
+    /* Single column on small phones */
+    .packages-grid { grid-template-columns: 1fr; }
+
+    .package-price { font-size: 1.8rem; }
+}

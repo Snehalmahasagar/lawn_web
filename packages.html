@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packages | Parvati Lawns</title>
+    <!-- base.css: shared navbar, footer, buttons, reset -->
+    <link rel="stylesheet" href="css/base.css">
+    <!-- packages.css: package card grid, header colours, feature list -->
+    <link rel="stylesheet" href="css/packages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Page header background image for Packages page -->
+    <style>
+        .page-header { background-image: url('images/lawn5.png'); }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================
+         NAVIGATION BAR
+         ===================================================== -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="logo">Parvati Lawns</a>
+        <div class="menu-toggle" id="menuToggle">&#9776;</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="booking_form.html" class="btn-nav">Book Now</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- =====================================================
+         PAGE HEADER BANNER
+         ===================================================== -->
+    <header class="page-header">
+        <div class="overlay"></div>
+        <div class="header-content reveal">
+            <h1>Event Packages</h1>
+            <p>Choose the perfect package for your unforgettable celebration.</p>
+        </div>
+    </header>
+
+
+    <!-- =====================================================
+         PACKAGES SECTION
+
+         4 package cards in a 2-column auto-fit grid.
+         Each card has:
+           .package-header  : coloured top strip — name + price
+           .package-body    : feature list (checkmarks) + CTA button
+
+         Card header colours are set per-card via modifier
+         classes in packages.css:
+           .package-card.wedding    → dark charcoal
+           .package-card.reception  → gold
+           .package-card.engagement → near-black
+           .package-card.birthday   → orange
+         ===================================================== -->
+    <section class="packages-section">
+        <div class="packages-grid">
+
+            <!-- ---- Wedding Package ---- -->
+            <div class="package-card wedding reveal">
+                <div class="package-header">
+                    <h3>Wedding Package</h3>
+                    <div class="package-price">&#8377;1,50,000<span>/event</span></div>
+                </div>
+                <div class="package-body">
+                    <ul class="package-features">
+                        <li>Premium lawn &amp; hall rental (12 hrs)</li>
+                        <li>Luxury floral decorations &amp; mandap</li>
+                        <li>Catering for up to 500 guests</li>
+                        <li>Bridal suite access</li>
+                        <li>Professional photo/video crew</li>
+                    </ul>
+                    <div class="package-footer">
+                        <a href="booking_form.html" class="btn btn-outline">View Details &amp; Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ---- Reception Package ---- -->
+            <div class="package-card reception reveal">
+                <div class="package-header">
+                    <h3>Reception Package</h3>
+                    <div class="package-price">&#8377;1,20,000<span>/event</span></div>
+                </div>
+                <div class="package-body">
+                    <ul class="package-features">
+                        <li>Grand stage and lighting setup</li>
+                        <li>Catering for 400 guests</li>
+                        <li>Live music / DJ setup</li>
+                        <li>Red carpet entry</li>
+                        <li>Valet parking services</li>
+                    </ul>
+                    <div class="package-footer">
+                        <a href="booking_form.html" class="btn btn-outline">View Details &amp; Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ---- Engagement Package ---- -->
+            <div class="package-card engagement reveal">
+                <div class="package-header">
+                    <h3>Engagement Package</h3>
+                    <div class="package-price">&#8377;75,000<span>/event</span></div>
+                </div>
+                <div class="package-body">
+                    <ul class="package-features">
+                        <li>Intimate venue setup (6 hrs)</li>
+                        <li>Ring ceremony stage decor</li>
+                        <li>Catering for 200 guests</li>
+                        <li>Photography session</li>
+                        <li>Background music setup</li>
+                    </ul>
+                    <div class="package-footer">
+                        <a href="booking_form.html" class="btn btn-outline">View Details &amp; Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ---- Birthday Package ---- -->
+            <div class="package-card birthday reveal">
+                <div class="package-header">
+                    <h3>Birthday Package</h3>
+                    <div class="package-price">&#8377;45,000<span>/event</span></div>
+                </div>
+                <div class="package-body">
+                    <ul class="package-features">
+                        <li>Custom theme decoration</li>
+                        <li>Kids entertainment &amp; games</li>
+                        <li>Catering for 100 guests</li>
+                        <li>Designer cake included</li>
+                        <li>Party favors / return gifts</li>
+                    </ul>
+                    <div class="package-footer">
+                        <a href="booking_form.html" class="btn btn-outline">View Details &amp; Book</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-col reveal">
+                <h4>Parvati Lawns</h4>
+                <p>Your premier destination for weddings, corporate events, and grand
+                celebrations. Making memories that last a lifetime.</p>
+            </div>
+            <div class="footer-col reveal">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="booking_form.html">Book Now</a></li>
+                </ul>
+            </div>
+            <div class="footer-col reveal">
+                <h4>Contact Us</h4>
+                <ul class="footer-links">
+                    <li>&#128205; PM2W+66P, Old Mumbai - Pune Hwy,<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Talegaon Dabhade Rural, MH 410506</li>
+                    <li>&#128222; <a href="tel:+919371020911">+91 93710 20911</a></li>
+                    <li>&#9993; <a href="mailto:info@parvatilawns.com">info@parvatilawns.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Parvati Lawns. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- =====================================================
+         SCRIPTS
+         navbar.js        : scroll effect, hamburger, active link
+         scroll-reveal.js : fade-in on scroll
+         ===================================================== -->
+    <script src="js/navbar.js"></script>
+    <script src="js/scroll-reveal.js"></script>
+
+</body>
+</html>

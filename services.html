@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Parvati Lawns</title>
+    <!-- base.css: shared navbar, footer, buttons, reset -->
+    <link rel="stylesheet" href="css/base.css">
+    <!-- services.css: services page layout and cards -->
+    <link rel="stylesheet" href="css/services.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Page header background image for Services page -->
+    <style>
+        .page-header { background-image: url('images/lawn2.png'); }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================
+         NAVIGATION BAR
+         ===================================================== -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="logo">Parvati Lawns</a>
+        <div class="menu-toggle" id="menuToggle">&#9776;</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="booking_form.html" class="btn-nav">Book Now</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- =====================================================
+         PAGE HEADER BANNER
+         Background image set in the <style> block above.
+         Layout (.page-header, .overlay) defined in base.css.
+         ===================================================== -->
+    <header class="page-header">
+        <div class="overlay"></div>
+        <div class="header-content reveal">
+            <h1>Our Services</h1>
+            <p>Everything you need for a spectacular celebration.</p>
+        </div>
+    </header>
+
+
+    <!-- =====================================================
+         SERVICES SECTION
+         6 service cards in a responsive auto-fit grid.
+         Each card lifts on hover with gold underline animation.
+         Styles in services.css
+         ===================================================== -->
+    <section class="services-section">
+        <span class="section-label reveal">What We Offer</span>
+        <h2 class="section-title reveal">Premium Services</h2>
+        <p class="section-subtitle reveal">Every detail handled so you can focus on celebrating.</p>
+
+        <div class="services-grid">
+
+            <!-- Wedding Planning -->
+            <div class="service-card reveal">
+                <div class="service-icon">&#128141;</div>
+                <h3>Wedding Planning</h3>
+                <p>From luxurious floral arrangements to world-class catering, we ensure
+                your big day is nothing short of perfection.</p>
+            </div>
+
+            <!-- Birthday Parties -->
+            <div class="service-card reveal">
+                <div class="service-icon">&#127874;</div>
+                <h3>Birthday Parties</h3>
+                <p>We craft custom-themed parties for all ages, bringing your vision to
+                life with entertainment and exquisite setups.</p>
+            </div>
+
+            <!-- Corporate Events -->
+            <div class="service-card reveal">
+                <div class="service-icon">&#127970;</div>
+                <h3>Corporate Events</h3>
+                <p>Host your next seminar, product launch, or company retreat with our
+                state-of-the-art facilities and professional team.</p>
+            </div>
+
+            <!-- Catering Services -->
+            <div class="service-card reveal">
+                <div class="service-icon">&#127869;</div>
+                <h3>Catering Services</h3>
+                <p>Delight your guests with a diverse menu full of culinary masterpieces
+                prepared by our executive chefs.</p>
+            </div>
+
+            <!-- Photography & Videography -->
+            <div class="service-card reveal">
+                <div class="service-icon">&#128247;</div>
+                <h3>Photography &amp; Videography</h3>
+                <p>Capture every memorable moment with our network of top-tier
+                professional photographers and videographers.</p>
+            </div>
+
+            <!-- Entertainment -->
+            <div class="service-card reveal">
+                <div class="service-icon">&#127925;</div>
+                <h3>Entertainment</h3>
+                <p>Live music, professional DJs, and engaging performers to keep your
+                guests entertained all night long.</p>
+            </div>
+
+        </div>
+
+        <!-- CTA button to booking page -->
+        <div class="view-all-wrap reveal">
+            <a href="booking_form.html" class="btn btn-primary">Book a Service</a>
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-col reveal">
+                <h4>Parvati Lawns</h4>
+                <p>Your premier destination for weddings, corporate events, and grand
+                celebrations. Making memories that last a lifetime.</p>
+            </div>
+            <div class="footer-col reveal">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="booking_form.html">Book Now</a></li>
+                </ul>
+            </div>
+            <div class="footer-col reveal">
+                <h4>Contact Us</h4>
+                <ul class="footer-links">
+                    <li>&#128205; PM2W+66P, Old Mumbai - Pune Hwy,<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Talegaon Dabhade Rural, MH 410506</li>
+                    <li>&#128222; <a href="tel:+919371020911">+91 93710 20911</a></li>
+                    <li>&#9993; <a href="mailto:info@parvatilawns.com">info@parvatilawns.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Parvati Lawns. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- =====================================================
+         SCRIPTS
+         navbar.js        : scroll effect, hamburger, active link
+         scroll-reveal.js : fade-in on scroll
+         ===================================================== -->
+    <script src="js/navbar.js"></script>
+    <script src="js/scroll-reveal.js"></script>
+
+</body>
+</html>

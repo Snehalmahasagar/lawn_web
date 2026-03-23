@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parvati Lawns | Premium Event Venue</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!--
+        HERO SLIDER IMAGES
+        Change the url() values here to swap slide photos.
+        All images live in the images/ folder.
+    -->
+    <style>
+        .slide:nth-child(1) { background-image: url('images/lawn1.png'); }
+        .slide:nth-child(2) { background-image: url('images/lawn2.png'); }
+        .slide:nth-child(3) { background-image: url('images/lawn3.png'); }
+        .slide:nth-child(4) { background-image: url('images/lawn4.png'); }
+        .slide:nth-child(5) { background-image: url('images/lawn5.png'); }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================
+         NAVIGATION BAR
+         Transparent on load → solid on scroll (navbar.js)
+         Hamburger toggled by navbar.js on mobile
+         Active link auto-highlighted by navbar.js
+         ===================================================== -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="logo">Parvati Lawns</a>
+        <div class="menu-toggle" id="menuToggle">&#9776;</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="booking_form.html" class="btn-nav">Book Now</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- =====================================================
+         HERO SECTION — FULL-SCREEN AUTO IMAGE SLIDER
+
+         HOW IT WORKS (CSS-only, no JS needed):
+         5 .slide divs stacked absolutely inside .hero-slider.
+         Each starts opacity:0. @keyframes slideShow in index.css
+         fades each one in then out over a 30s cycle.
+         animation-delay staggers them 6s apart so only one
+         is visible at a time. Ken-Burns: scale 1.08→1.00.
+
+         Slide 1: delay  0s → visible  0s–6s
+         Slide 2: delay  6s → visible  6s–12s
+         Slide 3: delay 12s → visible 12s–18s
+         Slide 4: delay 18s → visible 18s–24s
+         Slide 5: delay 24s → visible 24s–30s → loops
+         ===================================================== -->
+    <header class="hero" id="home">
+
+        <!-- 5 slide layers — bg-image set in <style> above -->
+        <div class="hero-slider" aria-hidden="true">
+            <div class="slide"></div>
+            <div class="slide"></div>
+            <div class="slide"></div>
+            <div class="slide"></div>
+            <div class="slide"></div>
+        </div>
+
+        <!-- Dark gradient keeps text readable on any image -->
+        <div class="hero-overlay"></div>
+
+        <!-- Heading, tagline, CTA buttons -->
+        <div class="hero-content">
+            <span class="hero-label">&#10022; Premium Event Venue &#10022;</span>
+            <h1>Celebrate Your Dream Event<br><em>at Parvati Lawns</em></h1>
+            <div class="hero-divider"></div>
+            <p>Experience the perfect blend of nature's beauty and premium event hosting.
+            Let us make your special day truly unforgettable.</p>
+            <div class="hero-buttons">
+                <a href="booking_form.html" class="btn btn-primary">Book Your Event</a>
+                <a href="gallery.html" class="btn btn-secondary">View Gallery</a>
+            </div>
+        </div>
+
+        <!-- Dot indicators — animation-delay matches each slide (index.css) -->
+        <div class="slider-dots" aria-label="Slide indicators">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+
+        <!-- Bouncing scroll hint — hidden on mobile via index.css -->
+        <div class="scroll-hint" aria-hidden="true">
+            <span>Scroll</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         STATS BANNER
+         Dark strip with 4 trust numbers below the hero.
+         ===================================================== -->
+    <div class="stats-banner">
+        <div class="stat-item reveal">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">Events Hosted</div>
+        </div>
+        <div class="stat-item reveal">
+            <div class="stat-number">15+</div>
+            <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item reveal">
+            <div class="stat-number">10K+</div>
+            <div class="stat-label">Happy Guests</div>
+        </div>
+        <div class="stat-item reveal">
+            <div class="stat-number">4.9&#9733;</div>
+            <div class="stat-label">Average Rating</div>
+        </div>
+    </div>
+
+
+    <!-- =====================================================
+         SERVICES PREVIEW SECTION
+         3 cards previewing main services.
+         Each lifts on hover with gold underline animation.
+         ===================================================== -->
+    <section class="services-section">
+        <span class="section-label reveal">What We Offer</span>
+        <h2 class="section-title reveal">Our Premium Services</h2>
+        <p class="section-subtitle reveal">Tailored experiences crafted for every celebration, big or small.</p>
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="service-icon">&#128141;</div>
+                <h3>Wedding Planning</h3>
+                <p>Complete wedding arrangements with premium decor, world-class catering,
+                and breathtaking venues for your perfect day.</p>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon">&#127874;</div>
+                <h3>Birthday Parties</h3>
+                <p>Magical, custom-themed birthday experiences for all ages with
+                entertainment, decor, and personal touches.</p>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon">&#127970;</div>
+                <h3>Corporate Events</h3>
+                <p>State-of-the-art facilities for seminars, product launches, and
+                corporate retreats handled by our professional team.</p>
+            </div>
+        </div>
+        <div class="view-all-wrap reveal">
+            <a href="services.html" class="btn btn-primary">Explore All Services</a>
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         FOOTER
+         3 columns: brand | quick links | contact
+         ===================================================== -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-col reveal">
+                <h4>Parvati Lawns</h4>
+                <p>Your premier destination for weddings, corporate events, and grand
+                celebrations. Making memories that last a lifetime.</p>
+            </div>
+            <div class="footer-col reveal">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="booking_form.html">Book Now</a></li>
+                </ul>
+            </div>
+            <div class="footer-col reveal">
+                <h4>Contact Us</h4>
+                <ul class="footer-links">
+                    <li>&#128205; PM2W+66P, Old Mumbai - Pune Hwy,<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Talegaon Dabhade Rural, MH 410506</li>
+                    <li>&#128222; <a href="tel:+919371020911">+91 93710 20911</a></li>
+                    <li>&#9993; <a href="mailto:info@parvatilawns.com">info@parvatilawns.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Parvati Lawns. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- =====================================================
+         SCRIPTS
+         navbar.js        : scroll effect, hamburger, active link
+         scroll-reveal.js : fade-in on scroll
+         ===================================================== -->
+    <script src="js/navbar.js"></script>
+    <script src="js/scroll-reveal.js"></script>
+
+</body>
+</html>
